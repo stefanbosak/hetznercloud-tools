@@ -484,6 +484,7 @@ RUN mkdir -p "/usr/local/bin/" && \
       iputils-ping \
       jq \
       kmod \
+      less \
       lsof \
       openssh-client \
       pigz \
@@ -500,14 +501,17 @@ RUN mkdir -p "/usr/local/bin/" && \
       whois \
     && apt-get clean \
     && apt-get autoremove -y \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && update-alternatives --set pager /usr/bin/less \
+    && sed -i 's/ID=.*/ID=debian/' /etc/os-release
 
 # install DiD (Docker in Docker)
 # - DinD via QEMU on ARM64 is not supported
 #   (ARM64 requires ARM64 kernel from host system which is not present on AMD64 host)
-RUN curl -fsSL https://test.docker.com | sh && \
-    if ! getent group docker > /dev/null 2>&1; then \
-      groupadd docker; \
+RUN curl -fsSL https://test.docker.com | sh; \
+    getent group docker >/dev/null 2>&1 || groupadd --system docker; \
+    if getent group docker > /dev/null 2>&1; then \
+      usermod -aG docker "${CONTAINER_USER}"; \
     fi
 
 # copy tools from aggregator
