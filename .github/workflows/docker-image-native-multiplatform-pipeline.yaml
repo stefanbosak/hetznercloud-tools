@@ -334,6 +334,7 @@ jobs:
             CM_CTL_CLI_VERSION=${{ needs.prepare.outputs.CM_CTL_CLI_RELEASE_VERSION }}
             HCLOUD_CLI_VERSION=${{ needs.prepare.outputs.HCLOUD_CLI_RELEASE_VERSION }}
             HELM_CLI_VERSION=${{ needs.prepare.outputs.HELM_CLI_RELEASE_VERSION }}
+            K9S_CLI_VERSION=${{ needs.prepare.outputs.K9S_CLI_RELEASE_VERSION }}
             KOPS_CLI_VERSION=${{ needs.prepare.outputs.KOPS_CLI_RELEASE_VERSION }}
             KPT_CLI_VERSION=${{ needs.prepare.outputs.KPT_CLI_RELEASE_VERSION }}
             KUBECTL_CLI_VERSION=${{ needs.prepare.outputs.KUBECTL_CLI_RELEASE_VERSION }}
